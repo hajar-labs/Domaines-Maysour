@@ -1,4 +1,4 @@
-# CoopShop : contrat d'interface (A ↔ B)
+# Domaines Maysour : contrat d'interface (A ↔ B)
 
 > **À quoi sert ce fichier ?** C'est l'accord écrit entre vous deux sur ce que chacun envoie et reçoit.
 > Tant que le format ne change pas, A et B peuvent travailler chacun de leur côté sans se bloquer.
@@ -16,7 +16,7 @@
 | Région AWS | `eu-north-1` (Stockholm) |
 | Région Azure | `francecentral` |
 | Région GCP | `europe-west9` (Paris) |
-| Préfixe des ressources | `coopshop` (ex. `coopshop-orders`, `coopshop-backups`) |
+| Préfixe des ressources | `domaines-maysour` (ex. `domaines-maysour-orders`, `domaines-maysour-backups`) |
 | Format des dates | ISO 8601, UTC (ex. `2026-12-05T14:30:00Z`) |
 | Encodage | UTF-8 |
 
@@ -82,15 +82,15 @@ Les deux valeurs doivent être **identiques, en majuscules, sans espace**.
 
 | Paramètre | Valeur |
 |---|---|
-| Nom file principale | `coopshop-orders` |
-| Nom DLQ | `coopshop-orders-dlq` |
+| Nom file principale | `domaines-maysour-orders` |
+| Nom DLQ | `domaines-maysour-orders-dlq` |
 | `maxReceiveCount` | `3` |
 | Visibility timeout | au moins 6 × le timeout de la Lambda (ex. Lambda 30 s → 180 s) |
 | Type | Standard (donc un message peut arriver 2 fois : d'où l'idempotence) |
 
 ### Accès de la boutique à la file
 
-- B crée un utilisateur IAM `coopshop-shop-sender` avec **uniquement** la permission `sqs:SendMessage` sur la file `coopshop-orders`.
+- B crée un utilisateur IAM `domaines-maysour-shop-sender` avec **uniquement** la permission `sqs:SendMessage` sur la file `domaines-maysour-orders`.
 - B transmet à A : l'URL de la file et la clé d'accès `[HORS GIT]`.
 - A les stocke dans Key Vault, secrets `aws-sqs-queue-url`, `aws-access-key-id`, `aws-secret-access-key`.
 
@@ -171,9 +171,9 @@ curl -X POST "https://<nom-function>.azurewebsites.net/api/stock" \
 
 | Élément | Qui fournit | Valeur |
 |---|---|---|
-| Nom du bucket S3 | B | `coopshop-backups-<suffixe>` |
+| Nom du bucket S3 | B | `domaines-maysour-backups-<suffixe>` |
 | Accès en lecture seule sur ce bucket pour le Storage Transfer | B | rôle IAM ou utilisateur dédié `[HORS GIT]` |
-| Nom du bucket GCP de copie | A | `coopshop-backups-copy-<suffixe>` |
+| Nom du bucket GCP de copie | A | `domaines-maysour-backups-copy-<suffixe>` |
 | Compte de service / droits sur le bucket GCP | A | rôle donné au compte géré par Google (Storage Transfer) |
 
 ### Horaires
@@ -203,7 +203,7 @@ curl -X POST "https://<nom-function>.azurewebsites.net/api/stock" \
 ## 7. Définition de « terminé » pour chaque contrat
 
 - [ ] **SQS :** un message de test envoyé par A est reçu par la Lambda de B, la commande apparaît dans Odoo, et un doublon ne crée pas de seconde commande.
-- [ ] **DLQ :** un message invalide envoyé 3 fois arrive dans `coopshop-orders-dlq`.
+- [ ] **DLQ :** un message invalide envoyé 3 fois arrive dans `domaines-maysour-orders-dlq`.
 - [ ] **Webhook :** un `curl` de B met à jour PostgreSQL, et une version plus ancienne est ignorée.
 - [ ] **Sauvegarde :** un fichier présent dans S3 est retrouvé dans le bucket GCP.
 

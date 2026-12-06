@@ -14,7 +14,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project   = "coopshop"
+      Project   = "domaines-maysour"
       ManagedBy = "terraform"
     }
   }
