@@ -1,0 +1,9 @@
+{
+  "order_id": "83a27c0e-e798-415c-9443-dbe69d50e858",
+  "created_at": "2026-12-06T10:00:00Z",
+  "lines": [
+    { "product": "CAMEMBERT-250G", "qty": 2 },
+    { "product": "LAIT-1L", "qty": 6 }
+  ]
+}
+

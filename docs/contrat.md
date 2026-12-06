@@ -171,7 +171,7 @@ curl -X POST "https://<nom-function>.azurewebsites.net/api/stock" \
 
 | Élément | Qui fournit | Valeur |
 |---|---|---|
-| Nom du bucket S3 | B | `domaines-maysour-backups-<suffixe>` |
+| Nom du bucket S3 | B | `domaines-maysour-backups-232218573648` (région `eu-north-1`) |
 | Accès en lecture seule sur ce bucket pour le Storage Transfer | B | rôle IAM ou utilisateur dédié `[HORS GIT]` |
 | Nom du bucket GCP de copie | A | `domaines-maysour-backups-copy-<suffixe>` |
 | Compte de service / droits sur le bucket GCP | A | rôle donné au compte géré par Google (Storage Transfer) |
@@ -180,8 +180,8 @@ curl -X POST "https://<nom-function>.azurewebsites.net/api/stock" \
 
 | Heure (Paris) | Action | Responsable |
 |---|---|---|
-| 02:00 | `pg_dump` + archive du filestore → S3 | B |
-| 03:00 | Storage Transfer S3 → Cloud Storage | A |
+| 02:00 (UTC) | `pg_dump` + archive du filestore → S3 | B |
+| 03:00 (UTC) | Storage Transfer S3 → Cloud Storage | A |
 
 > Pour la démo : prévoir un lancement manuel de chacune des deux étapes.
 
