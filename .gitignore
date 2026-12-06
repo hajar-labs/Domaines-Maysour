@@ -3,3 +3,5 @@
 *.tfvars
 .terraform/
 .env
+__pycache__/
+.venv/
