@@ -1,3 +1,7 @@
+data "aws_availability_zones" "available" {
+  state = "available"
+}
+
 # --- VPC ---
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
@@ -11,7 +15,7 @@ resource "aws_vpc" "main" {
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = var.public_subnet_cidr
-  availability_zone       = "${var.region}a"  
+  availability_zone       = data.aws_availability_zones.available.names[0]
   map_public_ip_on_launch = true
 
   tags = { Name = "${var.name_prefix}-subnet-public" }
@@ -47,6 +51,12 @@ resource "aws_security_group" "odoo" {
   vpc_id      = aws_vpc.main.id
 
   tags = { Name = "${var.name_prefix}-odoo-sg" }
+
+  # Le nom change : on crée le nouveau groupe avant de supprimer l'ancien
+  # (sinon la suppression échoue tant que l'instance l'utilise).
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "aws_vpc_security_group_ingress_rule" "https" {

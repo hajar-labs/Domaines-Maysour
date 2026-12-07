@@ -19,5 +19,5 @@ variable "public_subnet_cidr" {
 variable "name_prefix" {
   description = "Préfixe des noms de ressources"
   type        = string
-  default     = "coopshop"
+  default     = "domaines-maysour"
 }
