@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}CoopShop · Boutique{% endblock %}
+{% block content %}
+<h1>Nos produits</h1>
+<p class="lead">Choisissez vos quantités, puis validez la commande en bas de page. Prix en dirhams (DH).</p>
+
+{% if errors %}
+<div class="errors">
+  <strong>Votre commande n'a pas pu être enregistrée :</strong>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('create_order') }}">
+  <div class="grid">
+    {% for p in products %}
+    <div class="card">
+      <div class="pic">
+        {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy">{% else %}🧀{% endif %}
+      </div>
+      <div class="body">
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.description or '' }}</p>
+        <div class="price">{{ '%.2f'|format(p.price) }} DH</div>
+        {% if p.stock > 0 %}
+          <div class="stock">{{ p.stock }} en stock</div>
+          <label for="qty_{{ p.sku }}">Quantité</label>
+          <input type="number" id="qty_{{ p.sku }}" name="qty_{{ p.sku }}" min="0" max="{{ p.stock }}" step="1"
+                 value="{{ form.get('qty_' ~ p.sku, '') }}" placeholder="0">
+        {% else %}
+          <div class="stock out">Rupture de stock</div>
+          <input type="number" disabled placeholder="0">
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Vos coordonnées</h2>
+    <div class="row">
+      <div>
+        <label for="customer_name">Nom *</label>
+        <input type="text" id="customer_name" name="customer_name" maxlength="100" required value="{{ form.get('customer_name', '') }}">
+      </div>
+      <div>
+        <label for="customer_email">E-mail (facultatif)</label>
+        <input type="email" id="customer_email" name="customer_email" maxlength="150" value="{{ form.get('customer_email', '') }}">
+      </div>
+    </div>
+    <button type="submit">Valider la commande</button>
+  </div>
+</form>
+{% endblock %}

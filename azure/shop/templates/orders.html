@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}CoopShop · Dernières commandes{% endblock %}
+{% block content %}
+<h1>Dernières commandes</h1>
+<p class="lead">Les 20 plus récentes (heure UTC, sans données personnelles).</p>
+
+{% if orders %}
+<table>
+  <thead><tr><th>Commande</th><th>Date</th><th>Statut</th><th>Envoi SQS</th><th class="num">Articles</th><th class="num">Total</th></tr></thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td><a href="{{ url_for('order_detail', order_id=o.id) }}"><code>{{ (o.id|string)[:8] }}</code></a></td>
+      <td>{{ o.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+      <td><span class="badge">{{ o.status }}</span></td>
+      <td>{% if o.queued_at %}<span class="badge ok">envoyée</span>{% else %}<span class="badge">en attente</span>{% endif %}</td>
+      <td class="num">{{ o['items'] }}</td>
+      <td class="num">{{ '%.2f'|format(o.total) }} DH</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="note">Aucune commande pour le moment.</p>
+{% endif %}
+{% endblock %}

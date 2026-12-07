@@ -40,3 +40,18 @@ variable "sqs_queue_url" {
   type    = string
   default = "A-REMPLIR"
 }
+
+# Adresse publique du bucket GCP des images, sans slash final.
+# Exemple : https://storage.googleapis.com/coopshop-images-sh42
+variable "image_base_url" {
+  type    = string
+  default = ""
+}
+
+# Jeton qui active POST /admin/resend (renvoi des commandes non parties dans SQS).
+# Vide = endpoint désactivé.
+variable "admin_token" {
+  type      = string
+  sensitive = true
+  default   = ""
+}
