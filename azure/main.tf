@@ -110,7 +110,7 @@ resource "azurerm_linux_web_app" "shop" {
     DB_PASSWORD                    = "@Microsoft.KeyVault(SecretUri=${azurerm_key_vault_secret.db_password.versionless_id})"
     AWS_ACCESS_KEY_ID              = "@Microsoft.KeyVault(SecretUri=${azurerm_key_vault_secret.aws_access_key.versionless_id})"
     AWS_SECRET_ACCESS_KEY          = "@Microsoft.KeyVault(SecretUri=${azurerm_key_vault_secret.aws_secret_key.versionless_id})"
-    AWS_DEFAULT_REGION             = "eu-west-3"
+    AWS_DEFAULT_REGION             = "eu-north-1"
     SQS_QUEUE_URL                  = var.sqs_queue_url
     IMAGE_BASE_URL                 = var.image_base_url
     ADMIN_TOKEN                    = var.admin_token

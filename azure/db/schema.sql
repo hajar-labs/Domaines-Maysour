@@ -32,13 +32,13 @@ CREATE TABLE IF NOT EXISTS order_lines (
 CREATE INDEX IF NOT EXISTS idx_orders_created_at ON orders (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_order_lines_order ON order_lines (order_id);
 
--- Produits de départ. Les codes (sku) doivent être les mêmes dans Odoo.
+-- Produits de départ : les produits réels d'Odoo (codes identiques, en majuscules).
+-- Pour réaligner une base existante sur cette liste : python db\set_products.py
 INSERT INTO products (sku, name, description, price, stock, image_file) VALUES
-    ('LAIT-1L',       'Lait frais 1 L',            'Lait entier de la coopérative, bouteille 1 L',       8.50, 120, 'lait-1l.jpg'),
-    ('LBEN-1L',       'Lben 1 L',                  'Lait fermenté traditionnel, bouteille 1 L',          7.00,  80, 'lben-1l.jpg'),
-    ('YAOURT-NAT',    'Yaourt nature',             'Pot de 125 g, sans sucre ajouté',                    2.50, 200, 'yaourt-nature.jpg'),
-    ('YAOURT-FRAISE', 'Yaourt à la fraise',        'Pot de 125 g, morceaux de fraise',                   3.00, 150, 'yaourt-fraise.jpg'),
-    ('FROM-FRAIS',    'Fromage frais (jben) 250 g','Fromage frais fermier, barquette de 250 g',         14.00,  60, 'fromage-frais.jpg'),
-    ('FROM-CHEVRE',   'Fromage de chèvre 200 g',   'Fromage de chèvre affiné, 200 g',                   28.00,  40, 'fromage-chevre.jpg'),
-    ('FROM-PRESSE',   'Fromage à pâte pressée 300 g','Fromage à pâte pressée, portion de 300 g',        32.00,  35, 'fromage-presse.jpg')
+    ('BEURRE-250G',        'Beurre doux 250 g',     'Beurre doux de la coopérative, plaquette de 250 g', 70.00, 100, 'beurre-250g.jpg'),
+    ('CAMEMBERT-250G',     'Camembert 250 g',       'Camembert fermier, boîte de 250 g',                 80.00, 350, 'camembert-250g.jpg'),
+    ('CREME-200ML',        'Crème fraîche 200 ml',  'Crème fraîche épaisse, pot de 200 ml',              30.00, 200, 'creme-200ml.jpg'),
+    ('FROMAGE-FRAIS-200G', 'Fromage frais 200 g',   'Fromage frais fermier, barquette de 200 g',         30.00, 450, 'fromage-frais-200g.jpg'),
+    ('LAIT-DEMI-1L',       'Lait demi-écrémé 1 L',  'Lait demi-écrémé, bouteille de 1 L',                29.79,  80, 'lait-demi-1l.jpg'),
+    ('LAIT-1L',            'Lait entier 1 L',       'Lait entier de la coopérative, bouteille de 1 L',   10.00, 500, 'lait-1l.jpg')
 ON CONFLICT (sku) DO NOTHING;
