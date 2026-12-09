@@ -6,3 +6,12 @@
 __pycache__/
 .venv/
 dist/
+dist/
+
+*.tfstate
+
+*.tfstate.backup
+
+.terraform/
+
+*.tfvars
