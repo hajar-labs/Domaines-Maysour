@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}CoopShop{% endblock %}</title>
+  <title>{% block title %}Domaines Maysour{% endblock %}</title>
   <style>
     :root { --green:#2f6b3a; --green-dark:#244f2c; --bg:#f6f4ee; --card:#fff; --ink:#222; --muted:#666; --line:#e3dfd3; --err:#b3261e; }
     * { box-sizing: border-box; }
@@ -13,6 +13,8 @@
     header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:14px; padding-bottom:14px; flex-wrap:wrap; }
     header a { color:#fff; text-decoration:none; }
     .brand { font-size:1.4rem; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand .logo { height:44px; width:auto; border-radius:8px; background:#fff; }
     .brand small { font-weight:400; opacity:.85; font-size:.85rem; margin-left:8px; }
     nav a { margin-left:16px; opacity:.9; }
     nav a:hover { opacity:1; text-decoration:underline; }
@@ -53,7 +55,7 @@
 <body>
   <header>
     <div class="wrap">
-      <a class="brand" href="{{ url_for('index') }}">CoopShop<small>lait · yaourts · fromages</small></a>
+      <a class="brand" href="{{ url_for('index') }}">{% if logo_url %}<img class="logo" src="{{ logo_url }}" alt="Domaines Maysour" onerror="this.style.display='none'">{% endif %}Domaines Maysour<small>lait · yaourts · fromages</small></a>
       <nav>
         <a href="{{ url_for('index') }}">Boutique</a>
         <a href="{{ url_for('orders') }}">Dernières commandes</a>

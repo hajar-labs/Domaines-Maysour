@@ -1,4 +1,4 @@
-"""CoopShop - boutique en ligne (Flask, Azure App Service).
+"""Domaines Maysour - boutique en ligne (Flask, Azure App Service).
 
 Parcours (étapes 1 à 3 du schéma) :
   1. le client passe commande en HTTPS
@@ -27,7 +27,7 @@ from flask import Flask, abort, jsonify, redirect, render_template, request, url
 
 app = Flask(__name__)
 logging.basicConfig(level=logging.INFO)
-log = logging.getLogger("coopshop")
+log = logging.getLogger("maysour")
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -63,6 +63,11 @@ def image_url(image_file):
     return f"{base}/{image_file}" if base and image_file else None
 
 
+@app.context_processor
+def inject_logo():
+    return {"logo_url": image_url("logo.jpg")}
+
+
 def load_products(cur):
     cur.execute(
         "SELECT sku, name, description, price, stock, image_file FROM products ORDER BY name"
@@ -88,7 +93,7 @@ def send_to_sqs(order_id, lines):
     url = queue_url()
     sqs = boto3.client(
         "sqs",
-        region_name=os.environ.get("AWS_DEFAULT_REGION", "eu-west-3"),
+        region_name=os.environ.get("AWS_DEFAULT_REGION", "eu-north-1"),
         config=Config(
             connect_timeout=5,
             read_timeout=10,
